@@ -34,20 +34,20 @@
 # (identity_json_array's own LOCALE note covers where and why). A check
 # whose engine can refuse to run depending on the caller's locale is
 # exactly the failure this file exists to close, so -P is not used
-# anywhere here. GNU grep -E's `\b` extension needs no locale. Measured
-# against the exact collision the exporter's own
-# comment and its Export-Account.Tests.ps1 fixture record
-# (Export-Account.Tests.ps1's "does not read a declared name out of an
-# ordinary word that contains it"):
-# skills/owasp-llm/references/08-vector-and-embedding-weaknesses.md:117
-# reads "adjusting the augmentation process", which contains the operator's
-# declared first name as a substring. That test
-# fixture uses a synthetic four-letter declaration rather than the real
-# name for the reason recorded there -- writing the real name into a file
-# in this repo is the thing being prevented -- and this comment does the
-# same: `printf 'adjusting\nJust arrived\n' | grep -iE '\bjust\b'` matches
-# only the second line, exactly as it would for the real name this
-# demonstrates without spelling it out.
+# anywhere here. GNU grep -E's `\b` extension needs no locale.
+#
+# The case the boundary exists for is a short declared entry that also
+# occurs inside an ordinary word. A bare substring check refuses clean
+# prose there, and `\b` matches only the standalone word. The exporter
+# has the same rule, pinned by Export-Account.Tests.ps1's "does not read
+# a declared name out of an ordinary word that contains it".
+#
+# The example uses a made-up entry, "Just", as every fixture does:
+#   printf 'adjusting\nJust arrived\n' | grep -iE '\bjust\b'
+# matches only the second line. A real entry never goes into a comment
+# or a fixture in this repo, because keeping those strings out is what
+# this gate is for, so an example here always has to be an invented
+# one.
 #
 # WHY grep -E, NEVER grep -F
 # 2026-09-05's incident: MSYS grep -F aborted mid-scan on this workstation
